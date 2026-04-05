@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sketch ➜ Brevet (Prototype)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Prototype : Croquis vers dessin brevet</h1>
+    <p>Gauche: dessin source (upload + édition) • Droite: rendu style brevet en temps réel.</p>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <label class="file-input">
+        Charger une photo
+        <input id="upload" type="file" accept="image/*" />
+      </label>
+      <button id="drawBtn" class="active">Dessin libre</button>
+      <button id="squareBtn">Ajouter carré</button>
+      <button id="numberBtn">Ajouter numéro</button>
+      <button id="clearBtn">Effacer</button>
+      <label>
+        Épaisseur
+        <input id="lineWidth" type="range" min="1" max="8" value="2" />
+      </label>
+      <label>
+        Nettoyage
+        <input id="threshold" type="range" min="80" max="220" value="150" />
+      </label>
+    </section>
+
+    <section class="panes">
+      <article>
+        <h2>Source (main levée)</h2>
+        <canvas id="sourceCanvas" width="760" height="480"></canvas>
+      </article>
+      <article>
+        <h2>Rendu brevet</h2>
+        <canvas id="patentCanvas" width="760" height="480"></canvas>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
